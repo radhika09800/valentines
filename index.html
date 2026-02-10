@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Valentine’s Day ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background: #ffdde1;
+      overflow: hidden;
+    }
+
+    .slider {
+      display: flex;
+      width: 800vw;
+      height: 100vh;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+
+    .slide:nth-child(1) { background: #ff6f91; }
+    .slide:nth-child(2) { background: #ff9671; }
+    .slide:nth-child(3) { background: #ffc75f; }
+    .slide:nth-child(4) { background: #f9f871; color: #333; }
+    .slide:nth-child(5) { background: #a0e7e5; color: #333; }
+    .slide:nth-child(6) { background: #b39cd0; }
+    .slide:nth-child(7) { background: #f78fb3; }
+    .slide:nth-child(8) { background: #ff4d6d; }
+
+    .heart {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: absolute;
+      bottom: 30px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 30px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: white;
+      color: #ff4d6d;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+<div class="slider" id="slider">
+
+  <div class="slide">
+    <div class="heart">❤️</div>
+    <h1>Happy Valentine’s Day</h1>
+    <p>Just for you</p>
+  </div>
+
+  <div class="slide">
+    <p>Even though we’re far apart,<br>you’re always close to my heart 💕</p>
+  </div>
+
+  <div class="slide">
+    <p>You make my days brighter,<br>even from miles away ✨</p>
+  </div>
+
+  <div class="slide">
+    <p>I love every call,<br>every message,<br>every moment with you 💌</p>
+  </div>
+
+  <div class="slide">
+    <p>Distance is hard,<br>but loving you is easy 💖</p>
+  </div>
+
+  <div class="slide">
+    <p>I can’t wait for the day<br>I get to see you again 🥰</p>
+  </div>
+
+  <div class="slide">
+    <p>Thank you for being you,<br>and for choosing me 💞</p>
+  </div>
+
+  <div class="slide">
+    <div class="heart">💘</div>
+    <h2>I love you</h2>
+    <p>Happy Valentine’s Day ❤️</p>
+  </div>
+
+</div>
+
+<div class="buttons">
+  <button id="prev" onclick="prevSlide()">← Back</button>
+  <button id="next" onclick="nextSlide()">Next →</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slider = document.getElementById("slider");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+
+  function updateSlide() {
+    slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+    prevBtn.disabled = currentSlide === 0;
+    nextBtn.disabled = currentSlide === 7;
+  }
+
+  function nextSlide() {
+    if (currentSlide < 7) {
+      currentSlide++;
+      updateSlide();
+    }
+  }
+
+  function prevSlide() {
+    if (currentSlide > 0) {
+      currentSlide--;
+      updateSlide();
+    }
+  }
+
+  updateSlide();
+</script>
+
+</body>
+</html>
